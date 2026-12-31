@@ -75,4 +75,13 @@ const read=f=>load(URL.createObjectURL(f));
 $('main').onchange=async e=>{if(!e.target.files[0])return;main=await read(e.target.files[0]);imgs[0]=main;build();replay()};
 $('more').onchange=async e=>{imgs.push(...await Promise.all([...e.target.files].map(read)));build();replay()};
 Promise.all(SRC.map(load)).then(a=>{imgs=a;main=a[0];build();replay();requestAnimationFrame(frame)});
-</script></body></html>
+</script>
+<audio id="bgm" src="assets/Haareya%20Ringtone%20(DjPunjab.is).mp3" autoplay loop preload="auto"></audio>
+<script>
+const bgm=document.getElementById('bgm');
+bgm.volume=0.75;
+const startMusic=()=>bgm.play().catch(()=>{});
+window.addEventListener('load',startMusic);
+['pointerdown','touchstart','click','keydown'].forEach(ev=>document.addEventListener(ev,startMusic,{once:true,passive:true}));
+</script>
+</body></html>
